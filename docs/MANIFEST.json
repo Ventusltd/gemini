@@ -6,8 +6,8 @@
       "pages_url": "https://ventusltd.github.io/gemini/files/context/ACTIVE_TASKS.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
       "repo_path": "context/ACTIVE_TASKS.md",
-      "sha256": "57b972c1e0c52e8432f33f025f40a257e04a55371f117acd613d148465820a5a",
-      "summary": "Increment 003 \u2014 Kuiper-first agent interoperability",
+      "sha256": "61b5f40afe38a884b8206f9b409a7ccf4dd4844fe1d780a2554d28a7913830e5",
+      "summary": "Increment 004 \u2014 SATNAV-KUIPER-20 work packets for Gemini (4 December 2026, 16:40 GMT)",
       "title": "ACTIVE TASKS"
     },
     {
@@ -106,7 +106,7 @@
       "pages_url": "https://ventusltd.github.io/gemini/CONTEXT_BUNDLE.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/CONTEXT_BUNDLE.md",
       "repo_path": "docs/CONTEXT_BUNDLE.md",
-      "sha256": "fe160140c33bf61a244130fb247039cec5f48b357afaac83d817b0b9bf506a05",
+      "sha256": "2891211bb3c66e1cd362ef3249affbab45273fed3380a30673444ab7b92eb5c0",
       "summary": "Compact entry point for independent AI review",
       "title": "CONTEXT BUNDLE"
     },
@@ -116,7 +116,7 @@
       "pages_url": "https://ventusltd.github.io/gemini/ACTIVE_TASKS.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
       "repo_path": "context/ACTIVE_TASKS.md",
-      "sha256": "57b972c1e0c52e8432f33f025f40a257e04a55371f117acd613d148465820a5a",
+      "sha256": "61b5f40afe38a884b8206f9b409a7ccf4dd4844fe1d780a2554d28a7913830e5",
       "summary": "Current review assignment",
       "title": "ACTIVE TASKS"
     },
@@ -251,10 +251,10 @@
       "title": "GEMINI INC 001"
     }
   ],
-  "generated_at_utc": "2026-12-04T13:16:15+00:00",
+  "generated_at_utc": "2026-12-04T16:35:30+00:00",
   "pages_base_url": "https://ventusltd.github.io/gemini/",
   "raw_base_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/",
   "repo": "Ventusltd/gemini",
   "schema": "ventus.gemini.bridge.v1",
-  "source_commit": "a0d024da191311a8c8b089f67660d872fe4b1ebb"
+  "source_commit": "b5089f262454a9bb1d32750ab692321313d25408"
 }

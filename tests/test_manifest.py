@@ -66,3 +66,19 @@ class ManifestTests(unittest.TestCase):
         self.assertIn("GLOBALGRID2050 / GEMINI", home)
         self.assertIn("class=\"stories\"", home)
         self.assertIn("class=\"title\"", home)
+
+    def test_packets_and_discovery(self):
+        import xml.etree.ElementTree as ET
+        root = pathlib.Path(__file__).resolve().parents[1] / "docs"
+        m = json.loads((root/"MANIFEST.json").read_text())
+        ids = {a["id"] for a in m["artifacts"]}
+        urls = {x.text for x in ET.parse(root/"sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        for slug in ("satnav-concept","gridatlas","ventus-grid-engine","genome-spider","vedic-index","kuiper-directory"):
+            for ext in ("html","md"):
+                p = "packets/"+slug+"."+ext
+                self.assertIn(p, ids)
+                self.assertIn(m["pages_base_url"]+p, urls)
+                self.assertLessEqual((root/p).stat().st_size, 15000)
+            self.assertIn("packets/"+slug+".html",(root/"index.html").read_text())
+        self.assertIn("handoff/GEMINI_INC_001.md",ids)
+        self.assertIn("Sitemap: "+m["pages_base_url"]+"sitemap.xml",(root/"robots.txt").read_text())

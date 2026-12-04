@@ -5,6 +5,7 @@ import hashlib
 import datetime
 import pathlib
 from ui.render_home import render_home
+from ui.packets import packet_documents, sitemap
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -57,6 +58,16 @@ def build():
     for p in sorted((DOCS/"files").rglob("*")):
         if p.is_file() and p.relative_to(DOCS).as_posix() not in expected:
             p.unlink()
+    packet_index = json.loads((ROOT/"context/PACKETS.json").read_text(encoding="utf-8"))
+    for dest, data, summary in packet_documents(packet_index["packets"], esc, BASE):
+        publish("docs/"+dest, dest, data, "packet", summary)
+    receipt = (ROOT/"handoff/GEMINI_INC_001.md").read_bytes()
+    publish("handoff/GEMINI_INC_001.md", "handoff/GEMINI_INC_001.md", receipt, "handoff", "Gemini report digest")
+    for p in (DOCS/"packets").glob("*"):
+        if p.is_file() and p.relative_to(DOCS).as_posix() not in expected:
+            p.unlink()
+    write("sitemap.xml", sitemap(BASE, stamp, ["", "index.html", "MANIFEST.json"]+list(expected)))
+    write("robots.txt", "User-agent: *\nAllow: /\nSitemap: "+BASE+"sitemap.xml\n")
     manifest = dict(schema="ventus.gemini.bridge.v1", generated_at_utc=stamp, source_commit=sha, repo="Ventusltd/gemini", pages_base_url=BASE, raw_base_url=RAW, artifacts=artifacts)
     write("MANIFEST.json", json.dumps(manifest, indent=2, sort_keys=True)+"\n")
     # Keep machine-readable artifacts identical; render the directory from the same manifest.

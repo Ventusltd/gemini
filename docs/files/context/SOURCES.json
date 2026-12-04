@@ -95,6 +95,18 @@
           "url": "https://raw.githubusercontent.com/Ventusltd/neural-link-between-agents/076c41d102681122581f1cc6cd06f37982a1fa42/SESSIONS/2026-12-04-SATNAV-KUIPER-20/STATE.json"
         }
       ]
+    },
+    {
+      "repository": "Ventusltd/ventus-grid-engine",
+      "commit": "ad566356a44e006682e956483d569f31ddbb9630",
+      "tree_url": "https://github.com/Ventusltd/ventus-grid-engine/tree/ad566356a44e006682e956483d569f31ddbb9630",
+      "files": []
+    },
+    {
+      "repository": "Ventusltd/registry_of_all_content_in_repos_and_dependencies",
+      "commit": "4088117acd2c2d1ea3596779e13373fbb709c696",
+      "tree_url": "https://github.com/Ventusltd/registry_of_all_content_in_repos_and_dependencies/tree/4088117acd2c2d1ea3596779e13373fbb709c696",
+      "files": []
     }
   ]
 }

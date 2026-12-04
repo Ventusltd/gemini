@@ -1,6 +1,6 @@
 === FILE: context/ACTIVE_TASKS.md ===
-# Increment 1 - Gemini independent engineering review
-Read SOURCES.json and AGENT_PROTOCOL.md. Discover reusable code with Vedic, Spider Genome and Kuiper before proposing changes. Review SATNAV-KUIPER-20 state and exact-head CI separately: recorded state may lag actual deployment. Identify one high-value defect or reusable module; supply source SHA, paths, minimal unified diff, reproducible tests and limitations. Initial focus: GPS/compass continuity, route modes, browser stability. Claude can implement independently; ChatGPT integrates after review. No duplicate agent lanes. Owner approves deployment.
+# Increment 002 — evidence and GPS reuse review
+Read HTML packets or Markdown counterparts. Verify retrieval separately from indexed snippets. If inaccessible, request pasted packet. Inspect SatNav and Vedic GPS and gate contracts first. Return missing code/test or preferably a minimal patch and regression against existing recorder/handoff at verified revision. Distinguish stationary uncertainty, teleport spikes, heading quality and gate crossing. Preserve single GPS watch, explicit gate access and production. Include exact SHA, commands, results and limitations.
 
 
 === FILE: context/SATNAV_ARCHITECTURE.md ===
@@ -117,6 +117,18 @@ Public bridge is read-only; Gemini supplies review/patch through the owner or an
           "url": "https://raw.githubusercontent.com/Ventusltd/neural-link-between-agents/076c41d102681122581f1cc6cd06f37982a1fa42/SESSIONS/2026-12-04-SATNAV-KUIPER-20/STATE.json"
         }
       ]
+    },
+    {
+      "repository": "Ventusltd/ventus-grid-engine",
+      "commit": "ad566356a44e006682e956483d569f31ddbb9630",
+      "tree_url": "https://github.com/Ventusltd/ventus-grid-engine/tree/ad566356a44e006682e956483d569f31ddbb9630",
+      "files": []
+    },
+    {
+      "repository": "Ventusltd/registry_of_all_content_in_repos_and_dependencies",
+      "commit": "4088117acd2c2d1ea3596779e13373fbb709c696",
+      "tree_url": "https://github.com/Ventusltd/registry_of_all_content_in_repos_and_dependencies/tree/4088117acd2c2d1ea3596779e13373fbb709c696",
+      "files": []
     }
   ]
 }

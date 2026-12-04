@@ -6,8 +6,8 @@
       "pages_url": "https://ventusltd.github.io/gemini/files/context/ACTIVE_TASKS.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
       "repo_path": "context/ACTIVE_TASKS.md",
-      "sha256": "120aba21858753d72b0d93e967ad115fabc82acc4f423eed8abb0a89cdb4b79a",
-      "summary": "Increment 1 - Gemini independent engineering review",
+      "sha256": "d5c105c45241354efa406234cd9404fc0cf8c60e2642d0e76b4190ab9de41b16",
+      "summary": "Increment 002 \u2014 evidence and GPS reuse review",
       "title": "ACTIVE TASKS"
     },
     {
@@ -19,6 +19,16 @@
       "sha256": "aa929df2fab97682a7fe1c8eb645d90f62952e414d7d5bd646cbb8a7265a629e",
       "summary": "Gemini interoperability protocol",
       "title": "AGENT PROTOCOL"
+    },
+    {
+      "category": "architecture",
+      "id": "files/context/PACKETS.json",
+      "pages_url": "https://ventusltd.github.io/gemini/files/context/PACKETS.json",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/PACKETS.json",
+      "repo_path": "context/PACKETS.json",
+      "sha256": "f431cb38e0aca8ab9300ed3a13e59335a9218fbfc3f7be2a1f632b5aa4abdab2",
+      "summary": "{",
+      "title": "PACKETS"
     },
     {
       "category": "satnav",
@@ -46,9 +56,19 @@
       "pages_url": "https://ventusltd.github.io/gemini/files/context/SOURCES.json",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/SOURCES.json",
       "repo_path": "context/SOURCES.json",
-      "sha256": "28bce3c92e1ceb66b729cef603bd21133e89ae1f2e1d896db3728ac4e667416a",
+      "sha256": "0627df31536f9c064acc6c35e87825134a569784ad6c38be1c54e723a46a1994",
       "summary": "{",
       "title": "SOURCES"
+    },
+    {
+      "category": "handoff",
+      "id": "files/handoff/GEMINI_INC_001.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/handoff/GEMINI_INC_001.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/handoff/GEMINI_INC_001.md",
+      "repo_path": "handoff/GEMINI_INC_001.md",
+      "sha256": "774f23eee7fca697d84aeda9d5390ccadfe24fa5a0f4ff097ba459e6c729f8bb",
+      "summary": "Gemini Increment 001 \u2014 report digest",
+      "title": "GEMINI INC 001"
     },
     {
       "category": "handoff",
@@ -66,7 +86,7 @@
       "pages_url": "https://ventusltd.github.io/gemini/CONTEXT_BUNDLE.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/CONTEXT_BUNDLE.md",
       "repo_path": "docs/CONTEXT_BUNDLE.md",
-      "sha256": "73179794daa870ad72d45a1c1daf7f4b14aec24608c33042498b5147e0bd8102",
+      "sha256": "3b95858fb23ecb132bd5479c577aa6d1d10efbc0d38cd04481679191f2ecce82",
       "summary": "Compact entry point for independent AI review",
       "title": "CONTEXT BUNDLE"
     },
@@ -76,15 +96,145 @@
       "pages_url": "https://ventusltd.github.io/gemini/ACTIVE_TASKS.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
       "repo_path": "context/ACTIVE_TASKS.md",
-      "sha256": "120aba21858753d72b0d93e967ad115fabc82acc4f423eed8abb0a89cdb4b79a",
+      "sha256": "d5c105c45241354efa406234cd9404fc0cf8c60e2642d0e76b4190ab9de41b16",
       "summary": "Current review assignment",
       "title": "ACTIVE TASKS"
+    },
+    {
+      "category": "packet",
+      "id": "packets/satnav-concept.md",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/satnav-concept.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/satnav-concept.md",
+      "repo_path": "docs/packets/satnav-concept.md",
+      "sha256": "2e286c6241db25b31011ddcd07df83c23d17902b9f978f8e56c5b2dea5e5de32",
+      "summary": "SatNav GPS continuity and field navigation",
+      "title": "satnav-concept"
+    },
+    {
+      "category": "packet",
+      "id": "packets/satnav-concept.html",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/satnav-concept.html",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/satnav-concept.html",
+      "repo_path": "docs/packets/satnav-concept.html",
+      "sha256": "c98b16d47145b71a5035153477199d5efe2aba0ff252bfdb7e256f14a1ffb3ba",
+      "summary": "SatNav GPS continuity and field navigation",
+      "title": "satnav-concept"
+    },
+    {
+      "category": "packet",
+      "id": "packets/gridatlas.md",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/gridatlas.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/gridatlas.md",
+      "repo_path": "docs/packets/gridatlas.md",
+      "sha256": "0e35583e2ab71551482985745a85a6d9001255e137ea9b143b80293b0fec52f0",
+      "summary": "GridAtlas navigation source contracts",
+      "title": "gridatlas"
+    },
+    {
+      "category": "packet",
+      "id": "packets/gridatlas.html",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/gridatlas.html",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/gridatlas.html",
+      "repo_path": "docs/packets/gridatlas.html",
+      "sha256": "b74bf68d87cb051aabdb82f7ce6b693f82ceac9b9a33d556653651e8dbf5703a",
+      "summary": "GridAtlas navigation source contracts",
+      "title": "gridatlas"
+    },
+    {
+      "category": "packet",
+      "id": "packets/ventus-grid-engine.md",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/ventus-grid-engine.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/ventus-grid-engine.md",
+      "repo_path": "docs/packets/ventus-grid-engine.md",
+      "sha256": "7da4e0eb57d6154e9ec199ed946be5fb76d34111809d04dff82d09e5857a4a63",
+      "summary": "VENTUS Grid Engine deep links",
+      "title": "ventus-grid-engine"
+    },
+    {
+      "category": "packet",
+      "id": "packets/ventus-grid-engine.html",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/ventus-grid-engine.html",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/ventus-grid-engine.html",
+      "repo_path": "docs/packets/ventus-grid-engine.html",
+      "sha256": "426eeba1b2b6d2d7fab5c698c99809c3b00ac6f65ed08636b27e2a7736601358",
+      "summary": "VENTUS Grid Engine deep links",
+      "title": "ventus-grid-engine"
+    },
+    {
+      "category": "packet",
+      "id": "packets/genome-spider.md",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/genome-spider.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/genome-spider.md",
+      "repo_path": "docs/packets/genome-spider.md",
+      "sha256": "c3327416d3ce2fe9556ff9044a55b785a19a598eb2c170fe2c953d74264476eb",
+      "summary": "Genome Spider historical evidence",
+      "title": "genome-spider"
+    },
+    {
+      "category": "packet",
+      "id": "packets/genome-spider.html",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/genome-spider.html",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/genome-spider.html",
+      "repo_path": "docs/packets/genome-spider.html",
+      "sha256": "1bd2bd5a1c5b0e3e9c756bef97e9032067eb81a208718b97a8f946cfe4772856",
+      "summary": "Genome Spider historical evidence",
+      "title": "genome-spider"
+    },
+    {
+      "category": "packet",
+      "id": "packets/vedic-index.md",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/vedic-index.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/vedic-index.md",
+      "repo_path": "docs/packets/vedic-index.md",
+      "sha256": "6cf4f798e4e21b47b104dbfb9a3d393584ccd3ead7c2a341b7b76068cebeee7e",
+      "summary": "VEDIC seven SatNav source contracts",
+      "title": "vedic-index"
+    },
+    {
+      "category": "packet",
+      "id": "packets/vedic-index.html",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/vedic-index.html",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/vedic-index.html",
+      "repo_path": "docs/packets/vedic-index.html",
+      "sha256": "e39f470098c48c897cef88d02d88ee723dddd8527bbb557aaa277ead79910a6b",
+      "summary": "VEDIC seven SatNav source contracts",
+      "title": "vedic-index"
+    },
+    {
+      "category": "packet",
+      "id": "packets/kuiper-directory.md",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/kuiper-directory.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/kuiper-directory.md",
+      "repo_path": "docs/packets/kuiper-directory.md",
+      "sha256": "b963bcde50849eaaef09c6a8acada41e4d13e7bd1f773dcd78425af41b8e213b",
+      "summary": "Kuiper evidence directory",
+      "title": "kuiper-directory"
+    },
+    {
+      "category": "packet",
+      "id": "packets/kuiper-directory.html",
+      "pages_url": "https://ventusltd.github.io/gemini/packets/kuiper-directory.html",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/packets/kuiper-directory.html",
+      "repo_path": "docs/packets/kuiper-directory.html",
+      "sha256": "d7a7cc73f1830353ffc27ed986e2c5bd21e5d34b262a327b1a3cbd8ec22bbe22",
+      "summary": "Kuiper evidence directory",
+      "title": "kuiper-directory"
+    },
+    {
+      "category": "handoff",
+      "id": "handoff/GEMINI_INC_001.md",
+      "pages_url": "https://ventusltd.github.io/gemini/handoff/GEMINI_INC_001.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/handoff/GEMINI_INC_001.md",
+      "repo_path": "handoff/GEMINI_INC_001.md",
+      "sha256": "774f23eee7fca697d84aeda9d5390ccadfe24fa5a0f4ff097ba459e6c729f8bb",
+      "summary": "Gemini report digest",
+      "title": "GEMINI INC 001"
     }
   ],
-  "generated_at_utc": "2026-12-04T13:02:56+00:00",
+  "generated_at_utc": "2026-12-04T13:07:24+00:00",
   "pages_base_url": "https://ventusltd.github.io/gemini/",
   "raw_base_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/",
   "repo": "Ventusltd/gemini",
   "schema": "ventus.gemini.bridge.v1",
-  "source_commit": "9597f3f74638d269e0b6dad5ef46dc2c0ffc6c21"
+  "source_commit": "4eda19cd58908bfc86688a806ba7be23469b448e"
 }

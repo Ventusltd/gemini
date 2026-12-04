@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ventusltd.github.io/gemini/sitemap.xml

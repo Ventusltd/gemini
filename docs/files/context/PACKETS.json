@@ -1,0 +1,383 @@
+{
+  "schema": "ventus.gemini.packets.v1",
+  "packets": [
+    {
+      "id": "satnav-concept",
+      "title": "SatNav GPS continuity and field navigation",
+      "sections": [
+        "Repository satnav-concept returned 404; canonical Ventusltd/satnav is used. The packet filename is a compatibility alias. Complete 16-file inventory of SatNav main; GridAtlas files are selected.",
+        "Standalone SatNav has a scope page and frozen preview navigation app, compass and place modules. GridAtlas owns larger field navigation implementation.",
+        "Existing createTrackRecorder({fixQuality,maxGapMs=10000,maxPoints=20000}={}) checks quality, monotonic timestamps and gaps. Existing createGateHandoff(plan, maths, compass) requires agreed unlocked gate, validated road geometry, 35 m proximity and accuracy-aware crossing sequence. Do not add a second GPS watch or replace gate authorisation with radial proximity.",
+        "Next task: investigate stationary drift and teleport rejection before distance accumulation. Supply minimal regression and patch; Gemini's report supplied neither code nor tests."
+      ],
+      "sources": [
+        {
+          "repository": "Ventusltd/satnav",
+          "branch": "main",
+          "commit": "ea69138ca5d5a9632233220e5cbe1cd3f1c83432",
+          "files": [
+            ".github/workflows/public-scope-served.yml",
+            ".github/workflows/public-scope.yml",
+            "LICENSE",
+            "README.md",
+            "diary/20261129-satnav-gridatlas-full-teleprint-review.md",
+            "docs/diary/2026-11-29-code-census-and-reflection.md",
+            "docs/diary/2026-11-29-first-live-field-test.md",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/manifest.json",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/nav/app.mjs",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/nav/compass.mjs",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/nav/index.html",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/nav/place.mjs",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/vendor/grid-distance-maths/LICENSE",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/vendor/grid-distance-maths/NOTICE",
+            "preview/9698781539e549deaa6ecaa4a2b34610c1f9fd29/vendor/grid-distance-maths/src/geodesy.mjs",
+            "scope/index.html"
+          ]
+        },
+        {
+          "repository": "Ventusltd/gridatlas",
+          "branch": "main",
+          "commit": "f944f8dcbc09cd09c0895f0126682ec241cd576f",
+          "files": [
+            "tools/satnav/track/recorder.mjs",
+            "tools/satnav/track/recorder.test.mjs",
+            "tools/satnav/walk/gate/handoff.mjs",
+            "tools/satnav/walk/gate/handoff.test.mjs",
+            "tools/satnav/walk/direct.mjs",
+            "tools/satnav/guidance/ordered.mjs",
+            "tools/satnav/orientation/heading.test.mjs",
+            "tools/satnav/survey/model.mjs",
+            "tools/satnav/survey/model.test.mjs",
+            "tools/satnav/interchange/layout-import.mjs",
+            "tools/satnav/regional/valhalla-provider.test.mjs",
+            "atlas/modules/g204-gps-camera.js",
+            "atlas/modules/unified-destination-contract.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gridatlas",
+      "title": "GridAtlas navigation source contracts",
+      "sections": [
+        "Observed main commit publishes frozen V9.216 engineering preview; its commit states browser acceptance failed, not production promotion. Check current candidate separately.",
+        "GeoJSON uses WGS84 longitude, latitude. Measured GPS fixes carry longitude, latitude, accuracyM and timestampMs. Do not confuse planned and measured tracks. Separate recorder, gate handoff, guidance, survey and imports."
+      ],
+      "sources": [
+        {
+          "repository": "Ventusltd/gridatlas",
+          "branch": "main",
+          "commit": "f944f8dcbc09cd09c0895f0126682ec241cd576f",
+          "files": [
+            "tools/satnav/track/recorder.mjs",
+            "tools/satnav/track/recorder.test.mjs",
+            "tools/satnav/walk/gate/handoff.mjs",
+            "tools/satnav/walk/gate/handoff.test.mjs",
+            "tools/satnav/walk/direct.mjs",
+            "tools/satnav/guidance/ordered.mjs",
+            "tools/satnav/orientation/heading.test.mjs",
+            "tools/satnav/survey/model.mjs",
+            "tools/satnav/survey/model.test.mjs",
+            "tools/satnav/interchange/layout-import.mjs",
+            "tools/satnav/regional/valhalla-provider.test.mjs",
+            "atlas/modules/g204-gps-camera.js",
+            "atlas/modules/unified-destination-contract.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ventus-grid-engine",
+      "title": "VENTUS Grid Engine deep links",
+      "sections": [
+        "Reuse existing deep-link contract and receiver catalogue before proposing cross-app navigation. This is a selected inventory, not integration acceptance."
+      ],
+      "sources": [
+        {
+          "repository": "Ventusltd/ventus-grid-engine",
+          "branch": "main",
+          "commit": "ad566356a44e006682e956483d569f31ddbb9630",
+          "files": [
+            "README.md",
+            "deeplink/contract.js",
+            "deeplink/receivers.json",
+            "docs/deeplink-contract.md",
+            "spider/manifest.json",
+            "spider/receiver.proof.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genome-spider",
+      "title": "Genome Spider historical evidence",
+      "sections": [
+        "Receipt generated 2026-09-13T08:16:58.042Z; historical screening, not certification. 19 repos, 1379 nodes, 3249 edges; 590 duplication, 6 drift, 3 dead code, 336 re-doing groups, 0 uncomposed; 22/22 receipt checks passed.",
+        "Raw genome 3.2 MB; not copied. No validated current SatNav, GridAtlas or Grid Engine per-repository counts. Refresh crawl before making current claims."
+      ],
+      "sources": [
+        {
+          "repository": "Ventusltd/spiders",
+          "branch": "main",
+          "commit": "64c2ff737eb6429acfe324fba8c059d94e74dda9",
+          "files": [
+            "species/genome-spider/README.md",
+            "species/genome-spider/data/manifest.json",
+            "species/genome-spider/data/genome.json",
+            "species/genome-spider/receipts/LATEST.json"
+          ]
+        },
+        {
+          "repository": "Ventusltd/satnav",
+          "branch": "main",
+          "commit": "ea69138ca5d5a9632233220e5cbe1cd3f1c83432",
+          "files": []
+        },
+        {
+          "repository": "Ventusltd/gridatlas",
+          "branch": "main",
+          "commit": "f944f8dcbc09cd09c0895f0126682ec241cd576f",
+          "files": []
+        },
+        {
+          "repository": "Ventusltd/ventus-grid-engine",
+          "branch": "main",
+          "commit": "ad566356a44e006682e956483d569f31ddbb9630",
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": "vedic-index",
+      "title": "VEDIC seven SatNav source contracts",
+      "sections": [
+        "Seven source-admitted commands, not executable Vedic bindings or field certification. Existing commands 62–65 remain separate. Exact source spans and input/output contracts below. Function signatures shown only where inspected; otherwise symbol and pinned source span."
+      ],
+      "sources": [
+        {
+          "repository": "Ventusltd/vedic-",
+          "branch": "main",
+          "commit": "1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c",
+          "files": [
+            "data/satnav-source-contracts.json",
+            "docs/SATNAV-SEVEN-COMMANDS-20261129.md"
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "word": "RECORD GPS TRACK",
+          "symbol": "createTrackRecorder",
+          "signature": "createTrackRecorder({fixQuality,maxGapMs=10000,maxPoints=20000}={})",
+          "inputs": [
+            "Fix-quality classifier, timestamped WGS84 fixes with accuracy in metres, optional gap and point limits"
+          ],
+          "output": "Session recorder with lifecycle controls, accepted or rejected fixes and segmented snapshots.",
+          "limits": "Session-only; no GPS watch, persistent storage or access inference. Rejected fixes, pauses and gaps split tracks.",
+          "receipt": "https://github.com/Ventusltd/gridatlas/blob/2cc9238caaeeac87de71187e9eae3c7823277d38/tools/satnav/track/recorder.mjs#L4-L26",
+          "source": {
+            "repo": "Ventusltd/gridatlas",
+            "commit": "2cc9238caaeeac87de71187e9eae3c7823277d38",
+            "blob": "e276d7ee32243b731eb4db1cdaf2f720da4c9dbc",
+            "path": "tools/satnav/track/recorder.mjs",
+            "first": 4,
+            "last": 26
+          },
+          "source_sha256": "1cd03f6710e3da36e7acad809ea5fb4ceb7ef92642d356577961f02b61e8d678"
+        },
+        {
+          "word": "FOLLOW WAYPOINTS",
+          "symbol": "createWaypointGuidance",
+          "signature": null,
+          "inputs": [
+            "Geographical maths and compass modules, uniquely identified WGS84 pins, timestamped GPS fixes"
+          ],
+          "output": "Guidance state with next target, distance, bearing, remaining distance and bounded deviation information.",
+          "limits": "Direct guidance, not a safe route. Fresh usable fixes advance one pin; deviation is bounded to supported legs no longer than 1 km.",
+          "receipt": "https://github.com/Ventusltd/gridatlas/blob/2cc9238caaeeac87de71187e9eae3c7823277d38/tools/satnav/guidance/ordered.mjs#L22-L116",
+          "source": {
+            "repo": "Ventusltd/gridatlas",
+            "commit": "2cc9238caaeeac87de71187e9eae3c7823277d38",
+            "blob": "d6d0d0c5a8ac48ffa97a5d2a1d3fa2c50e3616f9",
+            "path": "tools/satnav/guidance/ordered.mjs",
+            "first": 22,
+            "last": 116
+          },
+          "source_sha256": "6bb5ed6df1ace1d1e3c1093fd480f2edb71470649c699d5d76781df5b1bb8547"
+        },
+        {
+          "word": "DETECT GATE CROSSING",
+          "symbol": "createGateHandoff",
+          "signature": "createGateHandoff(plan, maths, compass)",
+          "inputs": [
+            "Agreed gate plan with geometry and width, saved road route, maths and compass modules, timestamped GPS fixes"
+          ],
+          "output": "Road or field leg, crossing or manual entry state, quality and available guidance metrics.",
+          "limits": "Requires an agreed unlocked gate and validated road geometry for automatic crossing. Uncertainty, gaps and ambiguous positions can prevent transition. Does not grant access; physical acceptance unverified.",
+          "receipt": "https://github.com/Ventusltd/gridatlas/blob/2cc9238caaeeac87de71187e9eae3c7823277d38/tools/satnav/walk/gate/handoff.mjs#L10-L122",
+          "source": {
+            "repo": "Ventusltd/gridatlas",
+            "commit": "2cc9238caaeeac87de71187e9eae3c7823277d38",
+            "blob": "d10d92161c141e360eccf25e3d3221c476fb9503",
+            "path": "tools/satnav/walk/gate/handoff.mjs",
+            "first": 10,
+            "last": 122
+          },
+          "source_sha256": "5a69f0e9ff833a3a8f7a05245d491aff9d05f0fc51bd13d2023291758ba058bc"
+        },
+        {
+          "word": "CONDUCT FIELD SURVEY",
+          "symbol": "createFieldSurvey",
+          "signature": null,
+          "inputs": [
+            "Fix-quality classifier, distance function, timestamped GPS fixes and planned WGS84 pins"
+          ],
+          "output": "Survey session with recorded distance, track features, perimeter and role-labelled GeoJSON export.",
+          "limits": "Maximum 20,000 measured points; gaps and pauses break distance accumulation. Planned and measured geometry remain separate. Not survey-grade positioning.",
+          "receipt": "https://github.com/Ventusltd/gridatlas/blob/2cc9238caaeeac87de71187e9eae3c7823277d38/tools/satnav/survey/model.mjs#L27-L131",
+          "source": {
+            "repo": "Ventusltd/gridatlas",
+            "commit": "2cc9238caaeeac87de71187e9eae3c7823277d38",
+            "blob": "ed63511b44c96d6c460cec0c2480b09d0d0f6c5b",
+            "path": "tools/satnav/survey/model.mjs",
+            "first": 27,
+            "last": 131
+          },
+          "source_sha256": "1b4524430c654913678f71988c7e70647e5eb34f48367d38f74efca513de0f5c"
+        },
+        {
+          "word": "SAVE OFFLINE PLAN",
+          "symbol": "mountOfflinePlan",
+          "signature": null,
+          "inputs": [
+            "DOM container, selected pins callback, distance and bearing functions, secure browser with service worker and Cache Storage"
+          ],
+          "output": "Offline plan controls and a locally cached standalone HTML plan after the user presses Save.",
+          "limits": "Saves 2–20,000 planned pins, not offline satellite maps or live GPS navigation. Browser support, permissions and cache availability apply.",
+          "receipt": "https://github.com/Ventusltd/gridatlas/blob/2cc9238caaeeac87de71187e9eae3c7823277d38/tools/satnav/field-reliability/offline-plan.mjs#L137-L179",
+          "source": {
+            "repo": "Ventusltd/gridatlas",
+            "commit": "2cc9238caaeeac87de71187e9eae3c7823277d38",
+            "blob": "47497dbdc4416d4b90905372f466f72da3164a74",
+            "path": "tools/satnav/field-reliability/offline-plan.mjs",
+            "first": 137,
+            "last": 179
+          },
+          "source_sha256": "c375317ac14298b33159eba2f82c6e1186755651fc0ca139299c53284c715fac"
+        },
+        {
+          "word": "IMPORT ENGINEERING LAYOUT",
+          "symbol": "readLayout",
+          "signature": null,
+          "inputs": [
+            "GeoJSON object or JSON text, supported layout schema and WGS84 coordinates"
+          ],
+          "output": "Validated survey layout features with geometry and role metadata.",
+          "limits": "Rejects unsupported CRS, empty layouts and more than 64,000 coordinates. Import is not route approval; selecting a walking route is a separate operation.",
+          "receipt": "https://github.com/Ventusltd/gridatlas/blob/2cc9238caaeeac87de71187e9eae3c7823277d38/tools/satnav/interchange/layout-import.mjs#L70-L85",
+          "source": {
+            "repo": "Ventusltd/gridatlas",
+            "commit": "2cc9238caaeeac87de71187e9eae3c7823277d38",
+            "blob": "c69eed26260fc5ad3d2bdb72d5730b3cf47ffd19",
+            "path": "tools/satnav/interchange/layout-import.mjs",
+            "first": 70,
+            "last": 85
+          },
+          "source_sha256": "e54651bd77b4e9d02cdf4f9e6eafad63a97e69bcb8530649d1eb2627796c5495"
+        },
+        {
+          "word": "DETECT DESTINATION ARRIVAL",
+          "symbol": "createDirectWalk",
+          "signature": null,
+          "inputs": [
+            "Maths and compass modules, ordered targets and timestamped GPS fixes with accuracy"
+          ],
+          "output": "Direct guidance session reporting choose, waiting, guiding or complete, with distance and bearing where available.",
+          "limits": "For a single target, distance plus reported accuracy must be at most 15 m on a fresh fix. Multiple targets delegate to ordered guidance; no access or survey certification.",
+          "receipt": "https://github.com/Ventusltd/gridatlas/blob/2cc9238caaeeac87de71187e9eae3c7823277d38/tools/satnav/walk/direct.mjs#L13-L43",
+          "source": {
+            "repo": "Ventusltd/gridatlas",
+            "commit": "2cc9238caaeeac87de71187e9eae3c7823277d38",
+            "blob": "cd707422b244857ac4fba1f652d85dd015063652",
+            "path": "tools/satnav/walk/direct.mjs",
+            "first": 13,
+            "last": 43
+          },
+          "source_sha256": "0d980972ff3c4883e9898c41deced7741aa34d6a4520b329e8d703cd9c9ad042"
+        }
+      ]
+    },
+    {
+      "id": "kuiper-directory",
+      "title": "Kuiper evidence directory",
+      "sections": [
+        "No claim without a key. Pins identify observed main snapshots, not live acceptance. Public endpoints are discovery targets, not verified retrieval. GeoJSON and Parquet are distinct data formats. See GridAtlas and Vedic packets for concrete navigation contracts."
+      ],
+      "sources": [
+        {
+          "repository": "Ventusltd/spiders",
+          "branch": "main",
+          "commit": "64c2ff737eb6429acfe324fba8c059d94e74dda9",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/spiders/"
+        },
+        {
+          "repository": "Ventusltd/kuiper-belt",
+          "branch": "main",
+          "commit": "b81f91a05f39202662d89e2ba3d2bd94feb5eba7",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/kuiper-belt/"
+        },
+        {
+          "repository": "Ventusltd/vedic-",
+          "branch": "main",
+          "commit": "1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/vedic-/"
+        },
+        {
+          "repository": "Ventusltd/gridatlas",
+          "branch": "main",
+          "commit": "f944f8dcbc09cd09c0895f0126682ec241cd576f",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/gridatlas/atlas/"
+        },
+        {
+          "repository": "Ventusltd/satnav",
+          "branch": "main",
+          "commit": "ea69138ca5d5a9632233220e5cbe1cd3f1c83432",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/satnav/scope/"
+        },
+        {
+          "repository": "Ventusltd/globalgrid2050",
+          "branch": "main",
+          "commit": "5988e467cf07dc28f0ea4a28be99c34b980e975a",
+          "files": [],
+          "public_url": "https://globalgrid2050.com/"
+        },
+        {
+          "repository": "Ventusltd/neural-link-between-agents",
+          "branch": "main",
+          "commit": "076c41d102681122581f1cc6cd06f37982a1fa42",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/neural-link-between-agents/"
+        },
+        {
+          "repository": "Ventusltd/ventus-grid-engine",
+          "branch": "main",
+          "commit": "ad566356a44e006682e956483d569f31ddbb9630",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/ventus-grid-engine/"
+        },
+        {
+          "repository": "Ventusltd/registry_of_all_content_in_repos_and_dependencies",
+          "branch": "main",
+          "commit": "4088117acd2c2d1ea3596779e13373fbb709c696",
+          "files": [],
+          "public_url": "https://ventusltd.github.io/registry_of_all_content_in_repos_and_dependencies/"
+        }
+      ]
+    }
+  ]
+}

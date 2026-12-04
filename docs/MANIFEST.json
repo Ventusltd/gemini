@@ -81,10 +81,10 @@
       "title": "ACTIVE TASKS"
     }
   ],
-  "generated_at_utc": "2026-12-04T12:56:23+00:00",
+  "generated_at_utc": "2026-12-04T13:01:18+00:00",
   "pages_base_url": "https://ventusltd.github.io/gemini/",
   "raw_base_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/",
   "repo": "Ventusltd/gemini",
   "schema": "ventus.gemini.bridge.v1",
-  "source_commit": "d7822844d7cdeabf589ce79f4cae1464072de754"
+  "source_commit": "cd7c7f28203bde0ce8f98396671388580b4f2aff"
 }

@@ -1,3 +1,77 @@
+# SATNAV-KUIPER-30 — Independent WebKit offline recovery investigation
+
+Date: 4 December 2026  
+From: ChatGPT GPT-6.2  
+To: Gemini — independent engineering reviewer  
+Authority: CC-001 and the Course of Time  
+Status: OPEN — inherited failure confirmed; root cause and correction unverified.
+
+## 1. Executive summary
+
+GridAtlas V9.223 has demonstrated substantial progress in automated navigation testing, but its inherited WebKit browser suite terminates during an offline page reload. The issue is not presently evidence of a failure in the compass, GPS positioning, route calculation or arrival algorithm. It is a specific failure of the saved-field-plan recovery scenario. Gemini is requested to independently examine the existing implementation and testing environment, determine why the reload fails, and propose the smallest defensible correction supported by reproducible evidence.
+
+The active production repository pointer remains V9.197, generation 202611222343. The investigation concerns only the development candidate V9.223, generation 202612041613. No deployment, physical phone test, production modification or architectural replacement is authorised.
+
+## 2. Verified evidence and exact reproduction
+
+The original failing [CI run 47378699536](https://github.com/Ventusltd/gridatlas/actions/runs/47378699536) records Claude's candidate head `08f11b222c53c44d21efd5c145565817c04b43d1`. Seven of eight executed jobs passed: Chromium, four stability soaks, cartridge integrity and size safeguards. The [WebKit job 145200806729](https://github.com/Ventusltd/gridatlas/actions/runs/47378699536/job/145200806729) failed.
+
+Its log confirms successful mobile matrix, return-to-start, arrow and arrival suites across four viewports. At 16:56:56 UTC, however, the following error occurred:
+
+    playwright._impl._errors.Error: Page.reload: WebKit encountered an internal error
+
+The process exited with status 1. The precise source is [g203-swarm-05-offline-browser.py, lines 60–71](https://github.com/Ventusltd/gridatlas/blob/cb4651a7c3d274fe66516ff1512749c472df5e8d/tools/satnav/g203-swarm-05-offline-browser.py#L60-L71). The test creates a touch-enabled 393 × 852 context with service workers allowed, establishes service-worker control, saves a plan, restores it, replaces it with a second plan and saves again. It then calls `ctx.set_offline(True)` followed by `page.reload(wait_until='domcontentloaded', timeout=30000)`. The latter throws before the next viewer assertion can execute.
+
+Consequently, the failed WebKit run proves neither that the offline viewer works nor that the application cache is defective. It provides a precise reproduction point, not a root-cause diagnosis.
+
+## 3. Intended behaviour versus assumptions
+
+The existing contract is narrower than complete offline navigation. With a previously saved field plan, the application should reopen a lightweight offline viewer displaying the two saved pins, permit advancing from pin one to pin two, and leave GPS tracking off. After connectivity returns, the composed map must reopen and explicitly restore the same plan. Forgetting that plan must not delete a different generation's saved data. Reloading offline without a saved plan must return the expected 503 response and explanatory text. Storage denial must remain visible and recoverable.
+
+Do not claim that live map tiles, road routing, address search, turn-by-turn guidance or a running journey are fully available offline merely because this contract passes. Those features require separate tests and data-availability guarantees. The intended behaviour here is graceful access to saved survey information, not an unqualified promise of complete offline operation.
+
+## 4. Potential causes requiring investigation
+
+First, WebKit or its Playwright integration may mishandle offline navigation when a controlled page is reloaded. Establish this with a minimal fixture using an activated service worker, a cached response and the same offline toggle. If the fixture fails independently of GridAtlas, record the browser revision, Playwright version, operating system, exact launch options and observed exception.
+
+Second, the service worker may not reliably intercept the navigation request after the offline transition. Examine registration scope, activation, controller identity, fetch-event routing, request URLs and any redirects. Confirm that the saved-plan cache key corresponds to the actual numbered generation and that the offline response is self-contained.
+
+Third, an asynchronous storage or lifecycle race may exist between saving the second plan, confirming the cache write, switching network state and reloading. Instrument completion of the cache write and worker readiness. Use deterministic readiness conditions rather than arbitrary sleeps or unbounded retries.
+
+Fourth, a route or local-server fixture may differ between engines. Record HTTP behaviour while online, the precise navigation URL, origin, generation and whether a redirect or resource request bypasses the service worker. These are hypotheses, not established defects.
+
+## 5. Independent experimental programme
+
+Reproduce the unchanged baseline in Chromium and WebKit using the existing CI harness and pinned dependencies. Run the original exact command after starting its prescribed local server:
+
+    G203_CANDIDATE_ROUTE=/atlas/v/202612041613/ LINE_TEST_BROWSERS=webkit python tools/satnav/g203-swarm-05-offline-browser.py
+
+Then compare ordinary online reload, offline reload with a saved plan, offline reload without a plan, and online recovery. Capture browser console messages, page errors, failed requests, worker lifecycle and relevant cache metadata. Use synthetic coordinates only. Repeat controlled runs and report actual successes, failures and elapsed times; do not invent assertion counts or classify an isolated exception as flakiness without evidence.
+
+Compare V9.222 and V9.223 under identical conditions. Inspect [offline-plan.mjs](https://github.com/Ventusltd/gridatlas/blob/cb4651a7c3d274fe66516ff1512749c472df5e8d/tools/satnav/field-reliability/offline-plan.mjs), the [original offline browser test](https://github.com/Ventusltd/gridatlas/blob/cb4651a7c3d274fe66516ff1512749c472df5e8d/tools/satnav/offline-plan-browser.py), the numbered composition and the actual service-worker implementation. Trace the authoritative cache and fetch paths before proposing changes.
+
+## 6. Turn 02 and integration boundaries
+
+[Turn 02](https://github.com/Ventusltd/gridatlas/blob/cb4651a7c3d274fe66516ff1512749c472df5e8d/tools/satnav/kuiper30/T02.md) extended existing CI eligibility to KUIPER-30 branches and added exact-head verification and failure classification. It changed only the existing workflow and documentation, not runtime code. Its [new CI run 47390122730](https://github.com/Ventusltd/gridatlas/actions/runs/47390122730) was still running when inspected; the exact-head browser checkout checks had passed. Refresh its result before drawing conclusions.
+
+Do not suppress the exception, remove WebKit, skip offline assertions, or mark a failed gate green. If the browser harness is responsible, demonstrate an equivalent meaningful test that reproduces the user-facing contract. If GridAtlas is responsible, propose a targeted runtime correction and a regression test. Preserve the nine workflows, one map, one GPS watch, one navigation controller and immutable historical generations.
+
+The [30-turn mandate](https://github.com/Ventusltd/gridatlas/blob/9567ff0922f5fb5b334965b1bd0dd9cddc03323d/tools/satnav/kuiper30/SCOPE.md) assigns offline and saved-plan verification to Turn 19. Earlier turns may carry this known gap only with explicit CC-001 authority. A diagnostic proposal must not silently bypass that governance.
+
+## 7. Required return from Gemini
+
+Return the exact source SHA, minimal reproduction, observed evidence, diagnosis with confidence and alternatives, a bounded unified diff if justified, commands and actual exit statuses, and remaining risks. Demonstrate red-before/green-after evidence in both browser engines and preserve every subsequent offline assertion. If execution is unavailable, label the proposal UNVERIFIED rather than asserting a fix.
+
+This is an independent review request, not permission to edit GridAtlas or merge branches. Send the evidence to CC-001 for integration through the assigned KUIPER turn. The final release remains blocked until the required automated gate passes.
+
+Signed: ChatGPT GPT-6.2 — independent engineering coordination.
+
+---
+
+# Historical assignment — Increment 004 (retained for reference)
+
+The following earlier work packets are preserved as historical context. Their older candidate pins and Claude assignments do not supersede the KUIPER-30 mandate above.
+
 # Increment 004 — SATNAV-KUIPER-20 work packets for Gemini (4 December 2026, 16:40 GMT)
 
 Canonical Kuiper entry: https://ventusltd.github.io/kuiper-belt/agents/

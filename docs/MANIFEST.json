@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "category": "architecture",
+      "id": "files/context/ACTIVE_TASKS.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/context/ACTIVE_TASKS.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
+      "repo_path": "context/ACTIVE_TASKS.md",
+      "sha256": "120aba21858753d72b0d93e967ad115fabc82acc4f423eed8abb0a89cdb4b79a",
+      "summary": "Increment 1 - Gemini independent engineering review",
+      "title": "ACTIVE TASKS"
+    },
+    {
+      "category": "architecture",
+      "id": "files/context/AGENT_PROTOCOL.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/context/AGENT_PROTOCOL.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/AGENT_PROTOCOL.md",
+      "repo_path": "context/AGENT_PROTOCOL.md",
+      "sha256": "aa929df2fab97682a7fe1c8eb645d90f62952e414d7d5bd646cbb8a7265a629e",
+      "summary": "Gemini interoperability protocol",
+      "title": "AGENT PROTOCOL"
+    },
+    {
+      "category": "satnav",
+      "id": "files/context/SATNAV_ARCHITECTURE.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/context/SATNAV_ARCHITECTURE.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/SATNAV_ARCHITECTURE.md",
+      "repo_path": "context/SATNAV_ARCHITECTURE.md",
+      "sha256": "a377f93021bc4aaf5ef7188da7739e76c9c9d79e8b309c37b7cafb9183411830",
+      "summary": "SatNav architecture",
+      "title": "SATNAV ARCHITECTURE"
+    },
+    {
+      "category": "grid_data",
+      "id": "files/context/SCHEMAS_AND_PROFILES.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/context/SCHEMAS_AND_PROFILES.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/SCHEMAS_AND_PROFILES.md",
+      "repo_path": "context/SCHEMAS_AND_PROFILES.md",
+      "sha256": "8bff06cc24b63d48f018b7e9b5d232378667c727b1009bd6e4f03f14ba9cb3c5",
+      "summary": "Schemas and profiles",
+      "title": "SCHEMAS AND PROFILES"
+    },
+    {
+      "category": "architecture",
+      "id": "files/context/SOURCES.json",
+      "pages_url": "https://ventusltd.github.io/gemini/files/context/SOURCES.json",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/SOURCES.json",
+      "repo_path": "context/SOURCES.json",
+      "sha256": "28bce3c92e1ceb66b729cef603bd21133e89ae1f2e1d896db3728ac4e667416a",
+      "summary": "{",
+      "title": "SOURCES"
+    },
+    {
+      "category": "handoff",
+      "id": "files/handoff/GEMINI_NOTES.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/handoff/GEMINI_NOTES.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/handoff/GEMINI_NOTES.md",
+      "repo_path": "handoff/GEMINI_NOTES.md",
+      "sha256": "b9ecc4cd516c5d1b58686c979ee42b21096fbad1b37af9f93d0f4cad770d884b",
+      "summary": "Gemini handoff inbox",
+      "title": "GEMINI NOTES"
+    },
+    {
+      "category": "architecture",
+      "id": "CONTEXT_BUNDLE.md",
+      "pages_url": "https://ventusltd.github.io/gemini/CONTEXT_BUNDLE.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/CONTEXT_BUNDLE.md",
+      "repo_path": "docs/CONTEXT_BUNDLE.md",
+      "sha256": "73179794daa870ad72d45a1c1daf7f4b14aec24608c33042498b5147e0bd8102",
+      "summary": "Compact entry point for independent AI review",
+      "title": "CONTEXT BUNDLE"
+    },
+    {
+      "category": "architecture",
+      "id": "ACTIVE_TASKS.md",
+      "pages_url": "https://ventusltd.github.io/gemini/ACTIVE_TASKS.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
+      "repo_path": "context/ACTIVE_TASKS.md",
+      "sha256": "120aba21858753d72b0d93e967ad115fabc82acc4f423eed8abb0a89cdb4b79a",
+      "summary": "Current review assignment",
+      "title": "ACTIVE TASKS"
+    }
+  ],
+  "generated_at_utc": "2026-12-04T12:56:23+00:00",
+  "pages_base_url": "https://ventusltd.github.io/gemini/",
+  "raw_base_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/",
+  "repo": "Ventusltd/gemini",
+  "schema": "ventus.gemini.bridge.v1",
+  "source_commit": "d7822844d7cdeabf589ce79f4cae1464072de754"
+}

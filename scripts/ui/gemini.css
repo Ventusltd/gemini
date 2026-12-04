@@ -1,0 +1,25 @@
+/* Adapted Pipeline News newspaper components; provenance in UI-SOURCES.md. */
+:root{--solar:#66ccff;--accent:#00ffff;--ok:#00ff88;--panel:#0b0e14;--soft:#222}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:9px 12px;border:1px solid #24323a;background:#071018;color:var(--muted);font-size:11px}
+.meta strong{color:var(--accent)}
+.meta a{color:#66ccff}
+.newspaper{border:1px solid #424b55;background:#06080b;margin-bottom:28px;box-shadow:0 0 22px rgba(0,255,255,.04)}
+.masthead{padding:16px 18px 12px;border-bottom:1px solid #424b55}
+.masthead h2{font-size:24px;line-height:1;color:#fff;letter-spacing:2px}
+.masthead h2 span{color:var(--solar)}
+.strap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;color:#8e98a5;font-size:10px;text-transform:uppercase}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));align-items:stretch}
+.story{display:block;padding:18px;border-right:1px solid #252a31;border-bottom:1px solid #252a31;text-decoration:none;min-height:180px;background:#07090c}
+.story:hover{background:#0b0f14}
+.story .kicker{font-size:10px;font-weight:bold;letter-spacing:.5px}
+.story h3{color:#fff;font-size:17px;line-height:1.28;margin:9px 0 12px}
+.story p{color:#aeb6c1;font-size:11px;line-height:1.55}
+.story .source{display:block;color:#7f8996;margin-top:12px;font-size:10px}
+.section-title{font-size:14px;color:var(--accent);letter-spacing:1px;margin:0 0 12px}
+.signal{display:inline-block;padding:4px 6px;border:1px solid #3b444f;background:#090b0f;color:#9aa3af;font-size:9px;font-weight:bold;white-space:nowrap}
+.stories{grid-template-columns:repeat(2,minmax(280px,1fr))}
+.masthead h2{font-size:20px}
+.stories{grid-template-columns:1fr}
+.newspaper{margin:0 0 24px}.masthead h2{font-size:20px;line-height:1.3}.strap{line-height:1.5}
+.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.story{min-height:0;padding:16px;overflow-wrap:anywhere}.story .kicker{color:var(--green)}.story h3{font-size:16px}.story p{font-size:13px}.story .source{color:var(--muted)}.story:hover h3{color:var(--cyan)}
+.meta{overflow-wrap:anywhere;display:block;line-height:1.8}.meta strong{display:block}.bridge-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 24px;font-size:13px}.bridge-nav a{padding:8px 0}.bridge-status{font-size:12px;color:var(--muted)}.inside .launch{margin:0 6px 8px 0}.source-key{overflow-wrap:anywhere}.manifest-list{margin:0;padding:0;list-style:none}.manifest-list li{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.manifest-list small{display:block;color:var(--muted)}.manifest-list a{margin-right:12px}.story:focus-visible{outline-offset:-4px}header .mission{font-size:clamp(20px,3vw,28px)}.bridge-intro{margin-top:12px!important;font-size:14px}.bridge-status a{color:var(--green)}@media(max-width:540px){.stories{grid-template-columns:1fr}.story{padding:14px}.masthead{padding:14px}.masthead h2{font-size:18px}.bridge-nav{gap:4px 16px}.inside .launch{display:block}}

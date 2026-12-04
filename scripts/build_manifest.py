@@ -4,6 +4,7 @@ import json
 import hashlib
 import datetime
 import pathlib
+from ui.render_home import render_home
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -80,13 +81,12 @@ def build():
         ("Protocol", "Agent coordination", "Reuse existing work; return evidence and bounded patches.", "files/context/AGENT_PROTOCOL.md"),
     ):
         cards.append('<a class="story" href="' + esc(href) + '"><span class="kicker">' + esc(label) + '</span><h3>' + esc(title) + '</h3><p>' + esc(desc) + '</p><span class="source">Open document</span></a>')
-    rows = "".join('<li><a href="' + esc(a["pages_url"].removeprefix(BASE)) + '">' + esc(a["title"]) + '</a><a class="bridge-raw" href="' + esc(a["raw_url"]) + '">Raw</a><small>' + esc(a["summary"]) + '</small></li>' for a in artifacts)
-    template = (ROOT / "ui/index.html").read_text(encoding="utf-8")
-    for key, value in {"SHA": esc(sha), "STAMP": esc(stamp), "COUNT": str(len(artifacts)), "REPOS": str(len(source_index["sources"])), "CARDS": "".join(cards), "SOURCES": "".join(source_rows), "ARTIFACTS": rows}.items():
-        template = template.replace("@@" + key + "@@", value)
-    write("index.html", template)
+    sources = json.loads((ROOT/"context/SOURCES.json").read_text(encoding="utf-8"))["sources"]
+    write("index.html", render_home(sha, stamp, artifacts, sources, esc, BASE))
     for name in ("globalgrid2050.css", "gemini.css"):
-        write("assets/" + name, (ROOT / "ui" / name).read_bytes())
+        write("assets/"+name, (ROOT/"scripts/ui"/name).read_bytes())
+    for name in ("UI-SOURCES.md", "PIPELINE-LICENSE.txt", "PIPELINE-NOTICE.txt"):
+        write(name, (ROOT/"scripts/ui"/name).read_bytes())
     write(".nojekyll", b"")
     print("Published", len(artifacts), "artifacts from", sha)
 

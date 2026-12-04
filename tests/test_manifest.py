@@ -42,3 +42,27 @@ class ManifestTests(unittest.TestCase):
         for href in parser.links:
             if not href.startswith(("https://", "#")):
                 self.assertTrue((root / href).is_file(), href)
+
+    def test_static_homepage(self):
+        from html.parser import HTMLParser
+        root = pathlib.Path(__file__).resolve().parents[1] / "docs"
+        class Links(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.local = []
+            def handle_starttag(self, tag, attrs):
+                self_test.assertNotEqual(tag, "script")
+                for name, value in attrs:
+                    if name in ("href", "src") and value and "://" not in value and not value.startswith("#"):
+                        self.local.append(value)
+        self_test = self
+        parser = Links()
+        home = (root/"index.html").read_text()
+        parser.feed(home)
+        for path in parser.local:
+            self.assertTrue((root/path).is_file(), path)
+        for path in ("MANIFEST.json","CONTEXT_BUNDLE.md","ACTIVE_TASKS.md","assets/globalgrid2050.css","assets/gemini.css"):
+            self.assertIn(path, parser.local)
+        self.assertIn("GLOBALGRID2050 / GEMINI", home)
+        self.assertIn("class=\"stories\"", home)
+        self.assertIn("class=\"title\"", home)

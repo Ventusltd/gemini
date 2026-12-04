@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export BRIDGE_SOURCE_SHA="$(git log -1 --format=%H -- context handoff scripts/build_manifest.py)"
+          export BRIDGE_SOURCE_SHA="$(git log -1 --format=%H -- context handoff scripts/build_manifest.py ui)"
           export BRIDGE_SOURCE_DATE="$(git show -s --format=%cI "$BRIDGE_SOURCE_SHA")"
           python scripts/build_manifest.py
           find docs -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/first.sha

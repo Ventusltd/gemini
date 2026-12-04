@@ -58,8 +58,35 @@ def build():
             p.unlink()
     manifest = dict(schema="ventus.gemini.bridge.v1", generated_at_utc=stamp, source_commit=sha, repo="Ventusltd/gemini", pages_base_url=BASE, raw_base_url=RAW, artifacts=artifacts)
     write("MANIFEST.json", json.dumps(manifest, indent=2, sort_keys=True)+"\n")
-    rows = "".join('<li><a href="'+esc(a["pages_url"].removeprefix(BASE))+'">'+esc(a["title"])+'</a> | <a href="'+esc(a["raw_url"])+'">raw</a> - '+esc(a["summary"])+'</li>' for a in artifacts)
-    write("index.html", '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemini | Ventus</title><style>body{font:17px/1.6 system-ui;max-width:820px;margin:4rem auto;padding:0 1rem}a{color:#1556ad}code{overflow-wrap:anywhere}li{margin:.5rem 0}</style><main><h1>Gemini Engineering Bridge</h1><p>Ventus / GlobalGrid2050 | public read-only context</p><p>Source revision: <code>'+esc(sha)+'</code><br>Source timestamp UTC: '+esc(stamp)+'</p><p><a href="MANIFEST.json">Manifest</a> | <a href="CONTEXT_BUNDLE.md">Context bundle</a> | <a href="ACTIVE_TASKS.md">Active tasks</a></p><h2>Published files</h2><ul>'+rows+'</ul><p>Source timestamps are not live acceptance. Verify exact-head CI independently. No automatic deployment of engineering patches.</p></main></html>\n')
+    # Keep machine-readable artifacts identical; render the directory from the same manifest.
+    source_index = json.loads((ROOT / "context/SOURCES.json").read_text(encoding="utf-8"))
+    source_rows = []
+    for source in source_index["sources"]:
+        name = source["repository"].split("/")[-1]
+        public_url = "https://ventusltd.github.io/" + name + "/"
+        if name == "globalgrid2050":
+            public_url = "https://www.globalgrid2050.com/"
+        links = '<a href="' + esc(source["tree_url"]) + '">Pinned source</a>'
+        if name in ("spiders", "kuiper-belt", "vedic-", "gridatlas", "satnav", "globalgrid2050"):
+            links += '<a href="' + esc(public_url) + '">Public website</a>'
+        if name == "spiders":
+            links += '<a href="' + esc(source["tree_url"] + "/species/genome-spider") + '">Genome Spider</a>'
+        source_rows.append('<li><strong>' + esc(name) + '</strong><small>' + esc(source["commit"]) + '</small>' + links + '</li>')
+    cards = []
+    for label, title, desc, href in (
+        ("Assignment", "Active tasks", "Read the current independent engineering review.", "ACTIVE_TASKS.md"),
+        ("Context", "Context bundle", "One compact document for AI retrieval.", "CONTEXT_BUNDLE.md"),
+        ("Evidence", "Source index", "Immutable repository revisions and source links.", "files/context/SOURCES.json"),
+        ("Protocol", "Agent coordination", "Reuse existing work; return evidence and bounded patches.", "files/context/AGENT_PROTOCOL.md"),
+    ):
+        cards.append('<a class="story" href="' + esc(href) + '"><span class="kicker">' + esc(label) + '</span><h3>' + esc(title) + '</h3><p>' + esc(desc) + '</p><span class="source">Open document</span></a>')
+    rows = "".join('<li><a href="' + esc(a["pages_url"].removeprefix(BASE)) + '">' + esc(a["title"]) + '</a><a class="bridge-raw" href="' + esc(a["raw_url"]) + '">Raw</a><small>' + esc(a["summary"]) + '</small></li>' for a in artifacts)
+    template = (ROOT / "ui/index.html").read_text(encoding="utf-8")
+    for key, value in {"SHA": esc(sha), "STAMP": esc(stamp), "COUNT": str(len(artifacts)), "REPOS": str(len(source_index["sources"])), "CARDS": "".join(cards), "SOURCES": "".join(source_rows), "ARTIFACTS": rows}.items():
+        template = template.replace("@@" + key + "@@", value)
+    write("index.html", template)
+    for name in ("globalgrid2050.css", "gemini.css"):
+        write("assets/" + name, (ROOT / "ui" / name).read_bytes())
     write(".nojekyll", b"")
     print("Published", len(artifacts), "artifacts from", sha)
 

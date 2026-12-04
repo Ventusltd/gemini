@@ -6,8 +6,8 @@
       "pages_url": "https://ventusltd.github.io/gemini/files/context/ACTIVE_TASKS.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
       "repo_path": "context/ACTIVE_TASKS.md",
-      "sha256": "d5c105c45241354efa406234cd9404fc0cf8c60e2642d0e76b4190ab9de41b16",
-      "summary": "Increment 002 \u2014 evidence and GPS reuse review",
+      "sha256": "57b972c1e0c52e8432f33f025f40a257e04a55371f117acd613d148465820a5a",
+      "summary": "Increment 003 \u2014 Kuiper-first agent interoperability",
       "title": "ACTIVE TASKS"
     },
     {
@@ -19,6 +19,16 @@
       "sha256": "aa929df2fab97682a7fe1c8eb645d90f62952e414d7d5bd646cbb8a7265a629e",
       "summary": "Gemini interoperability protocol",
       "title": "AGENT PROTOCOL"
+    },
+    {
+      "category": "architecture",
+      "id": "files/context/KUIPER_ADAPTER.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/context/KUIPER_ADAPTER.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/KUIPER_ADAPTER.md",
+      "repo_path": "context/KUIPER_ADAPTER.md",
+      "sha256": "7b752c9b4a9f9e761d06c2cb26b38b9a98c4166a9de8b8c2b1f760ceb010fbd6",
+      "summary": "Kuiper is the canonical agent directory",
+      "title": "KUIPER ADAPTER"
     },
     {
       "category": "architecture",
@@ -72,6 +82,16 @@
     },
     {
       "category": "handoff",
+      "id": "files/handoff/GEMINI_INC_002.md",
+      "pages_url": "https://ventusltd.github.io/gemini/files/handoff/GEMINI_INC_002.md",
+      "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/handoff/GEMINI_INC_002.md",
+      "repo_path": "handoff/GEMINI_INC_002.md",
+      "sha256": "0aa40153c25d9df91150ce1330847dafee34339c752b13c9596153d3561ee50b",
+      "summary": "Gemini Increment 002 response digest",
+      "title": "GEMINI INC 002"
+    },
+    {
+      "category": "handoff",
       "id": "files/handoff/GEMINI_NOTES.md",
       "pages_url": "https://ventusltd.github.io/gemini/files/handoff/GEMINI_NOTES.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/handoff/GEMINI_NOTES.md",
@@ -86,7 +106,7 @@
       "pages_url": "https://ventusltd.github.io/gemini/CONTEXT_BUNDLE.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/docs/CONTEXT_BUNDLE.md",
       "repo_path": "docs/CONTEXT_BUNDLE.md",
-      "sha256": "3b95858fb23ecb132bd5479c577aa6d1d10efbc0d38cd04481679191f2ecce82",
+      "sha256": "fe160140c33bf61a244130fb247039cec5f48b357afaac83d817b0b9bf506a05",
       "summary": "Compact entry point for independent AI review",
       "title": "CONTEXT BUNDLE"
     },
@@ -96,7 +116,7 @@
       "pages_url": "https://ventusltd.github.io/gemini/ACTIVE_TASKS.md",
       "raw_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/context/ACTIVE_TASKS.md",
       "repo_path": "context/ACTIVE_TASKS.md",
-      "sha256": "d5c105c45241354efa406234cd9404fc0cf8c60e2642d0e76b4190ab9de41b16",
+      "sha256": "57b972c1e0c52e8432f33f025f40a257e04a55371f117acd613d148465820a5a",
       "summary": "Current review assignment",
       "title": "ACTIVE TASKS"
     },
@@ -231,10 +251,10 @@
       "title": "GEMINI INC 001"
     }
   ],
-  "generated_at_utc": "2026-12-04T13:07:24+00:00",
+  "generated_at_utc": "2026-12-04T13:16:15+00:00",
   "pages_base_url": "https://ventusltd.github.io/gemini/",
   "raw_base_url": "https://raw.githubusercontent.com/Ventusltd/gemini/main/",
   "repo": "Ventusltd/gemini",
   "schema": "ventus.gemini.bridge.v1",
-  "source_commit": "4eda19cd58908bfc86688a806ba7be23469b448e"
+  "source_commit": "a0d024da191311a8c8b089f67660d872fe4b1ebb"
 }

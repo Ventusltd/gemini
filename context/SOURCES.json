@@ -1,0 +1,100 @@
+{
+  "schema": "ventus.bridge.sources.v1",
+  "note": "Observed source pins, not live acceptance or automatic upstream sync. Refresh pins after independent verification.",
+  "sources": [
+    {
+      "repository": "Ventusltd/spiders",
+      "commit": "64c2ff737eb6429acfe324fba8c059d94e74dda9",
+      "tree_url": "https://github.com/Ventusltd/spiders/tree/64c2ff737eb6429acfe324fba8c059d94e74dda9",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Ventusltd/spiders/64c2ff737eb6429acfe324fba8c059d94e74dda9/README.md"
+        },
+        {
+          "path": "AI_NEW_REPO_MEMORY_LOADER.md",
+          "url": "https://raw.githubusercontent.com/Ventusltd/spiders/64c2ff737eb6429acfe324fba8c059d94e74dda9/AI_NEW_REPO_MEMORY_LOADER.md"
+        },
+        {
+          "path": "species/genome-spider/README.md",
+          "url": "https://raw.githubusercontent.com/Ventusltd/spiders/64c2ff737eb6429acfe324fba8c059d94e74dda9/species/genome-spider/README.md"
+        },
+        {
+          "path": "species/genome-spider/data/manifest.json",
+          "url": "https://raw.githubusercontent.com/Ventusltd/spiders/64c2ff737eb6429acfe324fba8c059d94e74dda9/species/genome-spider/data/manifest.json"
+        },
+        {
+          "path": "species/genome-spider/receipts/LATEST.json",
+          "url": "https://raw.githubusercontent.com/Ventusltd/spiders/64c2ff737eb6429acfe324fba8c059d94e74dda9/species/genome-spider/receipts/LATEST.json"
+        },
+        {
+          "path": "species/genome-spider/data/genome.json",
+          "url": "https://raw.githubusercontent.com/Ventusltd/spiders/64c2ff737eb6429acfe324fba8c059d94e74dda9/species/genome-spider/data/genome.json"
+        }
+      ]
+    },
+    {
+      "repository": "Ventusltd/kuiper-belt",
+      "commit": "b81f91a05f39202662d89e2ba3d2bd94feb5eba7",
+      "tree_url": "https://github.com/Ventusltd/kuiper-belt/tree/b81f91a05f39202662d89e2ba3d2bd94feb5eba7",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Ventusltd/kuiper-belt/b81f91a05f39202662d89e2ba3d2bd94feb5eba7/README.md"
+        }
+      ]
+    },
+    {
+      "repository": "Ventusltd/vedic-",
+      "commit": "1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c",
+      "tree_url": "https://github.com/Ventusltd/vedic-/tree/1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Ventusltd/vedic-/1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c/README.md"
+        },
+        {
+          "path": "docs/PAGED-COMMAND-REUSE.md",
+          "url": "https://raw.githubusercontent.com/Ventusltd/vedic-/1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c/docs/PAGED-COMMAND-REUSE.md"
+        },
+        {
+          "path": "docs/SATNAV-SEVEN-COMMANDS-20261129.md",
+          "url": "https://raw.githubusercontent.com/Ventusltd/vedic-/1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c/docs/SATNAV-SEVEN-COMMANDS-20261129.md"
+        },
+        {
+          "path": "data/command-execution-bindings.json",
+          "url": "https://raw.githubusercontent.com/Ventusltd/vedic-/1a2433bd5605e0beb36bc88eb0738d73ee0b2c5c/data/command-execution-bindings.json"
+        }
+      ]
+    },
+    {
+      "repository": "Ventusltd/gridatlas",
+      "commit": "f944f8dcbc09cd09c0895f0126682ec241cd576f",
+      "tree_url": "https://github.com/Ventusltd/gridatlas/tree/f944f8dcbc09cd09c0895f0126682ec241cd576f",
+      "files": []
+    },
+    {
+      "repository": "Ventusltd/satnav",
+      "commit": "ea69138ca5d5a9632233220e5cbe1cd3f1c83432",
+      "tree_url": "https://github.com/Ventusltd/satnav/tree/ea69138ca5d5a9632233220e5cbe1cd3f1c83432",
+      "files": []
+    },
+    {
+      "repository": "Ventusltd/globalgrid2050",
+      "commit": "5988e467cf07dc28f0ea4a28be99c34b980e975a",
+      "tree_url": "https://github.com/Ventusltd/globalgrid2050/tree/5988e467cf07dc28f0ea4a28be99c34b980e975a",
+      "files": []
+    },
+    {
+      "repository": "Ventusltd/neural-link-between-agents",
+      "commit": "076c41d102681122581f1cc6cd06f37982a1fa42",
+      "tree_url": "https://github.com/Ventusltd/neural-link-between-agents/tree/076c41d102681122581f1cc6cd06f37982a1fa42",
+      "files": [
+        {
+          "path": "SESSIONS/2026-12-04-SATNAV-KUIPER-20/STATE.json",
+          "url": "https://raw.githubusercontent.com/Ventusltd/neural-link-between-agents/076c41d102681122581f1cc6cd06f37982a1fa42/SESSIONS/2026-12-04-SATNAV-KUIPER-20/STATE.json"
+        }
+      ]
+    }
+  ]
+}

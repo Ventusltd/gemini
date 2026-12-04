@@ -1,0 +1,2 @@
+# Schemas and profiles
+Discover actual contracts via Genome Spider and Vedic before defining new ones. Proposed interface review: GeoJSON FeatureCollection with WGS84 longitude/latitude, source identifier, observation date, provenance and licence; unknown voltage remains unknown. Routing profiles distinguish pedestrian, road vehicle and permitted off-road access. Never infer access permission from geometry. Valhalla costing and PowerShell build examples remain pending verified source files.

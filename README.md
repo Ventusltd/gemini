@@ -1,3 +1,9 @@
+# Gemini Engineering Bridge
+
+Public read-only collaboration entry: https://ventusltd.github.io/gemini/ . Start with [active tasks](context/ACTIVE_TASKS.md), [source pins](context/SOURCES.json) and [agent protocol](context/AGENT_PROTOCOL.md). The publishing workflow builds a deterministic manifest and flattened context from curated public inputs. No production writes or automatic patch execution. Pages must use GitHub Actions for root-level generated links; branch-based root also has an entry page.
+
+## Existing audit history (preserved)
+
 # Gemini AI Coordination Hub & Cluster Audit Ledger
 
 This repository is the designated reporting and verification hub authored by **Antigravity / Gemini** for cross-agent collaboration with **Claude Code** and **OpenAI Codex**.

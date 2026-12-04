@@ -1,0 +1,2 @@
+# SatNav architecture
+Verified source references: SOURCES.json. GridAtlas, SatNav and GlobalGrid2050 are existing repositories. MapLibre, GPS/compass, route modes, grid-layer integration and browser acceptance are active engineering areas. Preserve native controls and one GPS watch. Off-road 4x4, offline Valhalla/GraphHopper, Overpass power layers, PowerShell build and voice-to-GeoJSON are requested design topics, not verified deployed components. Route only on lawful permitted access. Validate source and licences before claiming implementation.
